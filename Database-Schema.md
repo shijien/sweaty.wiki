@@ -1,6 +1,3 @@
-
-# Database Schema
-
 ## `users`
 | column name       | data type | details                   |
 |:------------------|:---------:|:--------------------------|
@@ -11,6 +8,7 @@
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
 | `username`        | string    | not null, indexed, unique |
+| `img_url`          | string    |                          |
 | `friend_id`       | integer   | indexed, foreign key      |
 | `city`            | string    | not null, indexed         |
 | `state`           | string    | not null, indexed         |
@@ -25,6 +23,7 @@
 + index on `email, unique: true`
 + index on `session_token, unique: true`
 + optional `friend_id`
++ optional `imgUrl`
 
 
 ## `exercises`
@@ -33,6 +32,8 @@
 | `id`        | integer   | not null, primary key          |
 | `map`       | string    | not null                       |
 | `name`      | string    | not null                       |
+| `type`      | string    | not null                       |
+| `img_url`      | string    | not null                    |
 | `location`  | string    |                                |
 | `distance`  | integer   | not null                       |
 | `duration`  | integer   |                                |
@@ -43,12 +44,13 @@
 
 + `user_id` references `users`
 + index on `user_id`
++ index on `type`
 + optional `duration`
 + optional `location`
 
 
 ## `comments`
-| column name       | data type | details                        |
+| column name       | data type | details |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `body`            | text      | not null,                      |
@@ -84,11 +86,12 @@
 | `activity`        | string    | not null,                      |
 | `goal_type`       | string    | not null,                      |  
 | `goal_target`     | integer   | not null                       |
-| `start_time`      | datetime  | not null                       |
-| `user_id`        | integer   | not null, indexed, foreign key  |         
-| `created_at`      | datetime  | not null                       |
-| `updated_at`      | datetime  | not null                       |
+| `start_time`      | datetime  | not null, indexed                       |
+| `end_time`      | datetime  | not null, indexed                       |
+| `user_id`        | integer   | not null, indexed, foreign key  |                            |
+| `done`      | boolean  | not null boolean                      |
 + `user_id` references `users`
-
-
++ index on `done` 
++ index on `start_time` 
++ index on `end_time` 
 
