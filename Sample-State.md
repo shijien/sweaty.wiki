@@ -1,99 +1,124 @@
-# Database Schema
+# Sample State
 
-## `users`
-| column name       | data type | details                   |
-|:------------------|:---------:|:--------------------------|
-| `id`              | integer   | not null, primary key     |
-| `email`           | string    | not null, indexed, unique |
-| `fname`           | string    | not null                  |
-| `lname`           | string    | not null                  |
-| `password_digest` | string    | not null                  |
-| `session_token`   | string    | not null, indexed, unique |
-| `username`        | string    | not null, indexed, unique |
-| `img_url`          | string    |                          |
-| `friend_id`       | integer   | indexed, foreign key      |
-| `city`            | string    | not null, indexed         |
-| `state`           | string    | not null, indexed         |
-| `country`         | string    | not null, indexed         |
-| `height`          | integer   | not null, indexed         |
-| `weight`          | integer   | not null, indexed         |
-| `birthday`        | date      | not null, indexed         |
-
-+ `friend_id` references `users`
-+ index on `username, unique: true`
-+ index on `friend_id`
-+ index on `email, unique: true`
-+ index on `session_token, unique: true`
-+ optional `friend_id`
-+ optional `imgUrl`
-
-
-## `exercises`
-| column name | data type | details                        |
-|:------------|:---------:|:-------------------------------|
-| `id`        | integer   | not null, primary key          |
-| `map`       | string    | not null                       |
-| `name`      | string    | not null                       |
-| `type`      | string    | not null                       |
-| `img_url`      | string    | not null                    |
-| `location`  | string    |                                |
-| `distance`  | integer   | not null                       |
-| `duration`  | integer   |                                |
-| `user_id`   | integer   | not null, indexed, foreign key |
-| `done`      | boolean   | not null                       |
-| `create_at` | datetime  | not null                       |
-| `update_at` | datetime  | not null                       |
-
-+ `user_id` references `users`
-+ index on `user_id`
-+ index on `type`
-+ optional `duration`
-+ optional `location`
-
-
-## `comments`
-| column name       | data type | details |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `body`            | text      | not null,                      |
-| `author_id`       | integer   | not null, indexed, foreign key | 
-| `exercise_id`     | integer   | not null, indexed, foreign key |         
-| `created_at`      | datetime  | not null                       |
-| `updated_at`      | datetime  | not null                       |
-
-+ `author_id` references `users`
-+ `exercise_id` references `exercises`
-+ index on `exercise_id`
-+ index on `author_id`
-
-
-## `cheers`
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `author_id`       | integer   | not null, indexed, foreign key |         
-| `exercise_id`     | integer   | not null, indexed, foreign key |  
-| `created_at`      | datetime  | not null                       |
-| `updated_at`      | datetime  | not null                       |
-
-+ `author_id` references `users`
-+ `exercise_id` references `runs`
-+ index on `[:cheerer_id, :exercise_id], unique: true`
-
-
-## `goals`
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `activity`        | string    | not null,                      |
-| `goal_type`       | string    | not null,                      |  
-| `goal_target`     | integer   | not null                       |
-| `start_time`      | datetime  | not null, indexed                       |
-| `end_time`      | datetime  | not null, indexed                       |
-| `user_id`        | integer   | not null, indexed, foreign key  |                            |
-| `done`      | boolean  | not null boolean                      |
-+ `user_id` references `users`
-+ index on `done` 
-+ index on `start_time` 
-+ index on `end_time` 
-
+```js
+{
+  entities: {
+    users: {
+      1: {
+        id: 1,
+        username: "John1995",
+        email: "john1995@gmail.com",
+        fname: "",
+        lname: "",
+        imgUrl: "",
+        friend_ids: [],
+        city: "",
+        state: "",
+        country: "",
+        height: "",
+        weight: "",
+        birthday: ""
+      },
+      2: {
+        id: 1,
+        username: "John1995",
+        email: "john1995@gmail.com",
+        fname: "",
+        lname: "",
+        imgUrl: "",
+        friend_ids: [],
+        city: "",
+        state: "",
+        country: "",
+        height: "",
+        weight: "",
+        birthday: ""
+      }
+    },
+    
+    exercises: {
+      1: {
+        id: 1,
+        mapurl: "",
+        imgurl: "",
+        type: "running",
+        name: "marathon practise in LA",
+        location: "Los Angeles",
+        distance: '23',
+        duration: '300',
+        userId: 1,
+        done: true,
+      },
+      2: {
+        id: 2,
+        mapurl: "",
+        imgurl: "",
+        type: "running",
+        name: "marathon practise in SF",
+        location: "Los Angeles",
+        distance: '26',
+        duration: '200',
+        userId: 2,
+        done: true,
+      },
+    },
+    comments: {
+      1: {
+        id: 1,
+        body: "Fight on!",
+        authorId: 1,
+        exerciseId: 1
+      },
+      2: {
+        id: 2,
+        body: "Fight on!",
+        authorId: 2,
+        exerciseId: 1
+      },
+    },
+    cheers: {
+      1: {
+        id: 1,
+        exerciseId: 2,
+        authorId: 1
+      },
+      2: {
+        id: 2,
+        exerciseId: 1,
+        authorId: 2
+      }
+    },
+  },
+  goals: {
+      1: {
+        id: 1,
+        activity: "run",
+        goalType: "",
+        goalTarget: "",
+        startTime: '',
+        endTIme: '',
+        runnerId: 1,
+        done: true
+      },
+      2: {
+        id: 2,
+        activity: "run",
+        goalType: "",
+        goalTarget: "",
+        startTime: '',
+        endTime: '',
+        runnerId: 1,
+        done: false
+      },
+    },
+  ui: {
+    loading: true,
+    sorting: true, 
+    pagination: true,
+    screen: true
+  },
+  errors: {
+    login: ["Incorrect username/password"],
+  }
+}
+```
