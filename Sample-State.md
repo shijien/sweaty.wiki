@@ -106,7 +106,7 @@
         goalType: "",
         goalTarget: "",
         startTime: '',
-        endTIme: '',
+        endTime: '',
         runnerId: 1,
         done: false
       },
