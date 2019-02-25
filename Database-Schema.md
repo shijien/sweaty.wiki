@@ -8,7 +8,6 @@
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
 | `username`        | string    | not null, indexed, unique |
-| `img_url`          | string    |                          |
 | `friend_id`       | integer   | indexed, foreign key      |
 | `city`            | string    | not null, indexed         |
 | `state`           | string    | not null, indexed         |
@@ -23,7 +22,6 @@
 + index on `email, unique: true`
 + index on `session_token, unique: true`
 + optional `friend_id`
-+ optional `imgUrl`
 
 
 ## `exercises`
@@ -32,8 +30,7 @@
 | `id`        | integer   | not null, primary key          |
 | `map`       | string    | not null                       |
 | `name`      | string    | not null                       |
-| `type`      | string    | not null                       |
-| `img_url`      | string    | not null                    |
+| `exercises_type`      | string    | not null                       |
 | `location`  | string    |                                |
 | `distance`  | integer   | not null                       |
 | `duration`  | integer   |                                |
