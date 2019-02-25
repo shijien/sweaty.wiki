@@ -35,4 +35,4 @@
 
 ### `cheers`
 + `POST /api/chirps/:exercises_id/cheers` - cheers a run
-+ `DELETE /api/runs/:exercises_id/cheers` - uncheer a run
++ `DELETE /api/exercises/:exercises_id/cheers` - uncheer a run
