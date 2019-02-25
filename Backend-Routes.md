@@ -27,7 +27,7 @@
 + `DELETE /api/:user_id/goals/:id` - remove a run
 
 ### `comments`
-+ `GET /api/comments` - returns relevant chirps (filtered by `data`/`params`)
++ `GET /api/comments` - returns relevant comments (filtered by `data`/`params`)
 + `GET /api/comments/:id` - returns comment
 + `POST /api/comments` - creates a comment
 + `PATCH /api/comments/:id` - edit a comment
