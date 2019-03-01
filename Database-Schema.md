@@ -30,8 +30,8 @@
 | `id`        | integer   | not null, primary key          |
 | `map`       | string    | not null                       |
 | `name`      | string    | not null                       |
-| `exercises_type`      | string    | not null                       |
-| `location`  | string    |                                |
+| `exercises_type`        | string    | not null           |
+| `location`  | string    | not null                       |
 | `distance`  | integer   | not null                       |
 | `duration`  | integer   |                                |
 | `user_id`   | integer   | not null, indexed, foreign key |
