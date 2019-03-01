@@ -33,6 +33,10 @@
 | `exercises_type`        | string    | not null           |
 | `location`  | string    | not null                       |
 | `distance`  | integer   | not null                       |
+| `start_lnt` | float    | not null                       |
+| `start_lat` | float    | not null                       |
+| `end_lnt`   | float      | not null                       |
+| `end_lat`   | float      | not null                       |
 | `duration`  | integer   |                                |
 | `user_id`   | integer   | not null, indexed, foreign key |
 | `done`      | boolean   | not null                       |
